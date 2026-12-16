@@ -7,7 +7,7 @@ options:
 packages:
   TDLibKit:
     url: https://github.com/Swiftgram/TDLibKit
-    from: "1.0.0"
+    branch: master
 
 targets:
   PulseGram:
@@ -17,6 +17,7 @@ targets:
       - path: PulseGram
     dependencies:
       - package: TDLibKit
+        product: TDLibKit
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.pulsegram.app
@@ -28,6 +29,8 @@ targets:
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGN_IDENTITY: ""
         DEVELOPMENT_TEAM: ""
+        OTHER_LDFLAGS: "-ObjC"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
 
 schemes:
   PulseGram:
