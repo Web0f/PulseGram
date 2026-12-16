@@ -1,0 +1,48 @@
+name: Build PulseGram IPA
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Inject API keys from GitHub Secrets
+        run: |
+          sed -i '' "s/API_ID_PLACEHOLDER/${{ secrets.API_ID }}/g" PulseGram/TelegramManager.swift
+          sed -i '' "s/API_HASH_PLACEHOLDER/${{ secrets.API_HASH }}/g" PulseGram/TelegramManager.swift
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned archive
+        run: |
+          xcodebuild clean archive \
+            -project PulseGram.xcodeproj \
+            -scheme PulseGram \
+            -sdk iphoneos \
+            -configuration Release \
+            -archivePath "$PWD/build/PulseGram.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=""
+
+      - name: Make IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/PulseGram.xcarchive/Products/Applications/PulseGram.app Payload/
+          zip -r PulseGram.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: PulseGram-ipa
+          path: PulseGram.ipa
