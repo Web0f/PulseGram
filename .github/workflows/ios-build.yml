@@ -1,12 +1,11 @@
 name: Build PulseGram IPA
 
 on:
-  push:
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-14
 
     steps:
       - uses: actions/checkout@v4
@@ -14,7 +13,7 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
 
-      - name: Inject API keys from GitHub Secrets
+      - name: Inject API keys
         run: |
           sed -i '' "s/API_ID_PLACEHOLDER/${{ secrets.API_ID }}/g" PulseGram/TelegramManager.swift
           sed -i '' "s/API_HASH_PLACEHOLDER/${{ secrets.API_HASH }}/g" PulseGram/TelegramManager.swift
@@ -33,7 +32,8 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            DEVELOPMENT_TEAM=""
+            DEVELOPMENT_TEAM="" \
+            -destination "generic/platform=iOS"
 
       - name: Make IPA
         run: |
