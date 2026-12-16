@@ -1,0 +1,38 @@
+name: PulseGram
+options:
+  bundleIdPrefix: com.pulsegram
+  deploymentTarget:
+    iOS: "15.0"
+
+packages:
+  TDLibKit:
+    url: https://github.com/Swiftgram/TDLibKit
+    from: "1.0.0"
+
+targets:
+  PulseGram:
+    type: application
+    platform: iOS
+    sources:
+      - path: PulseGram
+    dependencies:
+      - package: TDLibKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pulsegram.app
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: PulseGram
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+
+schemes:
+  PulseGram:
+    build:
+      targets:
+        PulseGram: all
+    archive:
+      config: Release
